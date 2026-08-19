@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Attendance Dashboard</h1>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search student..."
+            onkeyup="searchStudent()">
+    </header>
+
+
+    <div class="container">
+
+        <!-- Top Section -->
+        <div class="top-section">
+
+            <h2>Student Attendance</h2>
+
+            <div>
+                <label>Select Date:</label>
+
+                <input
+                    type="date"
+                    id="date">
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p class="total" id="total">6</p>
+            </div>
+
+            <div class="card">
+                <h3>Present</h3>
+                <p class="present" id="present">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Absent</h3>
+                <p class="absent" id="absent">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Attendance %</h3>
+                <p class="percentage" id="percentage">0%</p>
+            </div>
+
+        </div>
+
+
+        <!-- Student Table -->
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>Student List</h2>
+
+                <input
+                    type="text"
+                    id="tableSearch"
+                    placeholder="Search by name..."
+                    onkeyup="searchTable()">
+
+            </div>
+
+
+            <table id="studentTable">
+
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+                        <td>101</td>
+                        <td>Ravi</td>
+                        <td>CSE</td>
+
+                        <td>
+                            <span id="status1"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(1, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(1, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>CSE</td>
+
+                        <td>
+                            <span id="status2"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(2, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(2, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>103</td>
+                        <td>Arun</td>
+                        <td>ECE</td>
+
+                        <td>
+                            <span id="status3"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(3, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(3, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>104</td>
+                        <td>Sita</td>
+                        <td>EEE</td>
+
+                        <td>
+                            <span id="status4"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(4, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(4, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>105</td>
+                        <td>Kiran</td>
+                        <td>MECH</td>
+
+                        <td>
+                            <span id="status5"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(5, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(5, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>106</td>
+                        <td>Anjali</td>
+                        <td>CSE</td>
+
+                        <td>
+                            <span id="status6"
+                                class="status not-marked">
+                                Not Marked
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="present-btn"
+                                onclick="markAttendance(6, 'Present')">
+                                Present
+                            </button>
+
+                            <button
+                                class="absent-btn"
+                                onclick="markAttendance(6, 'Absent')">
+                                Absent
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
